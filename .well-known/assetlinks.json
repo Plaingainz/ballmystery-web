@@ -1,10 +1,15 @@
 [
   {
-    "relation": ["delegate_permission/common.handle_all_urls"],
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
     "target": {
       "namespace": "android_app",
       "package_name": "com.ballmystery.app",
-      "sha256_cert_fingerprints": ["FYLL_INN_SHA256_FRA_PLAY_CONSOLE_APP_SIGNING"]
+      "sha256_cert_fingerprints": [
+        "27:ED:23:0F:58:57:96:55:68:52:44:9D:72:96:A8:BC:AF:CB:6B:11:3E:59:0F:2F:0E:8B:32:14:8C:A3:86:9A",
+        "FA:CA:57:1E:3B:C6:91:CB:E9:90:51:8D:E1:22:4D:D3:3D:D9:4B:0F:94:32:EC:5C:75:37:D5:50:7F:CE:9B:D7"
+      ]
     }
   }
 ]
