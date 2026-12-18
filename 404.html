@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ballmystery</title>
+<meta name="robots" content="noindex">
+<script>
+  // GitHub Pages har ingen omskriving: /i/<TOKEN> havner her. Send videre til landingssiden med
+  // invitasjonen som parameter (landingssiden leser både /i/<TOKEN> og ?invite=<TOKEN>).
+  // Netlify/Vercel bruker _redirects / vercel.json og kommer aldri hit for /i/<TOKEN>.
+  (function () {
+    var m = location.pathname.match(/^\/i\/([A-Za-z2-9]{6})\/?$/);
+    if (m) location.replace('/i/?invite=' + m[1].toUpperCase());
+  })();
+</script>
+<style>
+:root{color-scheme:dark}body{margin:0;min-height:100vh;background:#14112B;color:#fff;font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px}
+a{color:#FFC93C;font-weight:800}
+</style>
+</head>
+<body>
+<main>
+  <h1>Fant ikke siden</h1>
+  <p><a href="/">Til forsiden</a></p>
+</main>
+</body>
+</html>

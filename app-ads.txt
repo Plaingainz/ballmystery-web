@@ -1,0 +1,2 @@
+# app-ads.txt for ballmystery.com – Ballmystery (AdMob-utgiver, samme konto som de andre appene)
+google.com, pub-3930691683729060, DIRECT, f08c47fec0942fa0

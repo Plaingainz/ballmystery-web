@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "CSXATMVK4N.com.ballmystery.app",
+        "paths": ["/i/*"],
+        "appIDs": ["CSXATMVK4N.com.ballmystery.app"],
+        "components": [{ "/": "/i/*", "comment": "Invitasjonslenker åpner appen" }]
+      }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.ballmystery.app",
+      "sha256_cert_fingerprints": ["FYLL_INN_SHA256_FRA_PLAY_CONSOLE_APP_SIGNING"]
+    }
+  }
+]

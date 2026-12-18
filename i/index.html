@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Du er invitert til Ballmystery</title>
+<!-- SMART_BANNER: fylles inn av «npm run store:web» fra appStoreId i /i/config.js (utelates til ID-en er satt) -->
+<link rel="icon" href="/icon.png">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 30%,#2A2452,#14112B 70%);color:#fff;font:17px/1.5 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px}
+main{max-width:420px;width:100%;text-align:center}
+.logo{font-weight:900;font-size:34px;letter-spacing:.5px}.logo b{color:#FFC93C}
+img{width:112px;height:112px;border-radius:26px;margin:8px auto 18px;display:block;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+h1{font-size:24px;margin:12px 0 6px}p{color:#C9C3F0;margin:0 0 22px}
+a.btn{display:block;padding:16px;border-radius:999px;font-weight:800;text-decoration:none;margin:10px 0;font-size:18px}
+.primary{background:#FFC93C;color:#2A1A00}.ghost{border:1.5px solid #3A3270;color:#fff}
+a.btn[aria-disabled="true"]{background:transparent;border:1.5px dashed #3A3270;color:#A9A3D1;pointer-events:none}
+small{display:block;color:#A9A3D1;margin-top:18px;font-size:13px}
+</style>
+</head>
+<body>
+<main>
+  <img src="/icon.png" alt="">
+  <div class="logo"><b>BALL</b>MYSTERY</div>
+  <h1 id="title">Du er invitert!</h1>
+  <p id="lead">Sorter fargede kuler, avslør de skjulte ?-kulene – helt uten klokke.</p>
+  <div id="stores">
+    <!-- Uten JavaScript: generelle lenker til forsiden -->
+    <a class="btn primary" href="/">Last ned gratis</a>
+  </div>
+  <a class="btn ghost" id="open" href="ballmystery://">Har du appen? Åpne den</a>
+  <small>Invitasjonen kobles automatisk når du åpner appen – ingen koder å taste.</small>
+</main>
+<script src="/i/config.js"></script>
+<script src="/store-links.js"></script>
+<script>
+{
+  const C = window.BALLMYSTERY || {};
+  const L = window.BallmysteryStoreLinks;
+  const token = L.tokenFromLocation(location.pathname, location.search);
+  const platform = L.detectPlatform(navigator.userAgent, 'ontouchend' in document);
+
+  // Butikknapper: telefonens butikk først, begge på datamaskin. Plassholder-ID → «Kommer snart».
+  const box = document.getElementById('stores');
+  box.textContent = '';
+  L.storeButtons(C, platform, token).forEach((b, i) => {
+    const a = document.createElement('a');
+    a.className = 'btn ' + (i === 0 ? 'primary' : 'ghost');
+    a.dataset.store = b.store;
+    if (b.href) {
+      a.href = b.href;
+      a.textContent = b.label;
+    } else {
+      a.setAttribute('aria-disabled', 'true');
+      a.textContent = b.soonLabel;
+    }
+    box.appendChild(a);
+  });
+  document.getElementById('open').href = L.openAppUrl(token);
+
+  // Smartbanneret (Safari): legg invitasjonen ved som app-argument.
+  const banner = document.querySelector('meta[name="apple-itunes-app"]');
+  const content = L.smartBannerContent(C.appStoreId, token);
+  if (banner && content) banner.setAttribute('content', content);
+
+  // Registrer klikket for utsatt attribusjon (iOS / reserve). IP hashes på serveren.
+  if (token && C.supabaseUrl && C.supabaseAnonKey && !C.supabaseUrl.includes('FYLL_INN')) {
+    fetch(`${C.supabaseUrl}/rest/v1/rpc/register_invite_click`, {
+      method: 'POST',
+      keepalive: true,
+      headers: { 'Content-Type': 'application/json', apikey: C.supabaseAnonKey, Authorization: `Bearer ${C.supabaseAnonKey}` },
+      body: JSON.stringify({ p_token: token, p_platform: platform }),
+    })
+      .then((r) => r.json())
+      .then((d) => {
+        if (d && d.referrer_name) {
+          document.getElementById('title').textContent = `${d.referrer_name} har invitert deg!`;
+        }
+      })
+      .catch(() => {});
+  }
+}
+</script>
+</body>
+</html>
