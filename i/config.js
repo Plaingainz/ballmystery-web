@@ -7,8 +7,11 @@ window.BALLMYSTERY = {
 
   // ---- Butikklenker ----
   // App Store: «Apple ID» (bare sifre) fra App Store Connect → appen → App-informasjon.
-  // Samme tall som "ascAppId" i apps/mobile/eas.json. Til det er satt vises «Kommer snart i App Store».
-  appStoreId: 'FYLL_INN_APP_STORE_ID',
+  // Samme tall som "ascAppId" i apps/mobile/eas.json.
+  appStoreId: '6849137892',
+  // Sett til true når appen er godkjent og ute i App Store (før det gir lenken «ikke tilgjengelig»).
+  // Til da vises «Kommer snart i App Store».
+  appStoreLive: false,
   // Google Play: pakkenavnet (= android.package i apps/mobile/app.json).
   androidPackage: 'com.ballmystery.app',
   // Sett til true når appen er publisert på Google Play (før det gir lenken «ikke funnet»).

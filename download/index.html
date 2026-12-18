@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last ned Ballmystery – iPhone og Android</title>
+<meta name="description" content="Last ned Ballmystery gratis: glødende kulesortering med mysteriekuler og topplister. Download free for iPhone and Android.">
+<meta name="theme-color" content="#090616">
+<link rel="canonical" href="https://ballmystery.com/download">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<meta property="og:title" content="Last ned Ballmystery">
+<meta property="og:description" content="Sorter glødende kuler. Løs mysteriet. Gratis på iPhone og Android.">
+<meta property="og:image" content="https://ballmystery.com/assets/og-image.png">
+<!-- Smart «Last ned»-lenke (TikTok/bio): iPhone → App Store, Android → Google Play når butikken er live
+     (appStoreLive / playStoreLive i /i/config.js). Ellers, og på datamaskin, vises knappene.
+     ?c=<kampanje> (f.eks. ?c=tiktok) blir App Store-kampanjen «ct» og vises i App Store Connect → Analyse. -->
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 0%,#2a1b5e 0%,#090616 60%);color:#fff;
+  font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px}
+main{max-width:420px;width:100%}
+img{width:120px;height:120px;border-radius:28px;box-shadow:0 0 40px rgba(170,120,255,.45)}
+h1{font-size:30px;line-height:1.15;margin:20px 0 6px}
+p{margin:0 0 6px;color:#cfc8ee}
+.en{font-size:15px;color:#9d95c4}
+#stores{display:flex;flex-direction:column;gap:12px;margin:26px 0 14px}
+.btn{display:block;padding:15px 18px;border-radius:16px;font-weight:800;text-decoration:none;color:#14112B;background:#FFC93C}
+.btn.ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.35)}
+.btn[aria-disabled]{opacity:.55;pointer-events:none}
+small{color:#9d95c4}
+small a{color:#FFC93C}
+</style>
+</head>
+<body>
+<main>
+  <img src="/assets/logo.png" alt="Ballmystery-logo" width="120" height="120">
+  <h1>Ballmystery</h1>
+  <p>Sorter glødende kuler. Løs mysteriet. Gratis på iPhone og Android.</p>
+  <p class="en">Sort glowing balls. Solve the mystery. Free on iPhone &amp; Android.</p>
+  <div id="stores">
+    <noscript><a class="btn" href="https://ballmystery.com/">Gå til ballmystery.com</a></noscript>
+  </div>
+  <small><a href="/">ballmystery.com</a> · <a href="/privacy">Personvern</a> · <a href="/terms">Vilkår</a></small>
+</main>
+<script src="/i/config.js"></script>
+<script src="/store-links.js"></script>
+<script>
+(function () {
+  var C = window.BALLMYSTERY || {};
+  var L = window.BallmysteryStoreLinks;
+  var q = location.search.match(/[?&]c=([^&]+)/);
+  var campaign = L.cleanCampaign(q ? decodeURIComponent(q[1]) : '') || 'download';
+  var platform = L.detectPlatform(navigator.userAgent, 'ontouchend' in document);
+
+  var target = L.downloadTarget(C, platform, campaign);
+  if (target) { location.replace(target); return; }
+
+  var box = document.getElementById('stores');
+  box.textContent = '';
+  L.storeButtons(C, 'other', '', campaign).forEach(function (b, i) {
+    var a = document.createElement('a');
+    a.className = 'btn' + (i === 0 ? '' : ' ghost');
+    if (b.href) { a.href = b.href; a.textContent = b.label; }
+    else { a.setAttribute('aria-disabled', 'true'); a.textContent = b.soonLabel; }
+    box.appendChild(a);
+  });
+})();
+</script>
+</body>
+</html>
