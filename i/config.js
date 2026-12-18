@@ -16,5 +16,5 @@ window.BALLMYSTERY = {
   androidPackage: 'com.ballmystery.app',
   // Sett til true når appen er publisert på Google Play (før det gir lenken «ikke funnet»).
   // Til da vises «Kommer snart på Google Play».
-  playStoreLive: false,
+  playStoreLive: true,
 };
