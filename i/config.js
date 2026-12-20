@@ -11,7 +11,7 @@ window.BALLMYSTERY = {
   appStoreId: '6849137892',
   // Sett til true når appen er godkjent og ute i App Store (før det gir lenken «ikke tilgjengelig»).
   // Til da vises «Kommer snart i App Store».
-  appStoreLive: false,
+  appStoreLive: true,
   // Google Play: pakkenavnet (= android.package i apps/mobile/app.json).
   androidPackage: 'com.ballmystery.app',
   // Sett til true når appen er publisert på Google Play (før det gir lenken «ikke funnet»).
