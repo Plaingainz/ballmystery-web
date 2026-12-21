@@ -107,7 +107,7 @@
   function smartBannerContent(appStoreId, token) {
     if (!isRealAppStoreId(appStoreId)) return null;
     var t = cleanToken(token);
-    return 'app-id=' + appStoreId + (t ? ', app-argument=' + SITE + '/i/' + t : '');
+    return 'app-id=' + appStoreId + (t ? ', app-argument=' + SITE + '/i/?invite=' + t : '');
   }
 
   /** «Åpne appen»-lenke: custom scheme (universal link åpner appen direkte når den er installert). */

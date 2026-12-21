@@ -6,7 +6,10 @@
         "appID": "CSXATMVK4N.com.ballmystery.app",
         "paths": ["/i/*"],
         "appIDs": ["CSXATMVK4N.com.ballmystery.app"],
-        "components": [{ "/": "/i/*", "comment": "Invitasjonslenker åpner appen" }]
+        "components": [
+          { "/": "/i/", "?": { "invite": "*" }, "comment": "Direkte invitasjonslenker (?invite=, HTTP 200) åpner appen" },
+          { "/": "/i/*", "comment": "Eldre invitasjonslenker (/i/<TOKEN>) åpner også appen" }
+        ]
       }
     ]
   }
