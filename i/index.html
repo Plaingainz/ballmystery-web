@@ -30,21 +30,26 @@ small{display:block;color:#A9A3D1;margin-top:18px;font-size:13px}
 <main>
   <img src="/icon.png" alt="">
   <div class="logo"><b>BALL</b>MYSTERY</div>
-  <h1 id="title">Du er invitert!</h1>
-  <p id="lead">Sorter fargede kuler, avslør de skjulte ?-kulene – helt uten klokke.</p>
+  <h1 id="title" data-t="i.title">Du er invitert!</h1>
+  <p id="lead" data-t="i.lead">Sorter fargede kuler, avslør de skjulte ?-kulene – helt uten klokke.</p>
   <div id="stores">
     <!-- Uten JavaScript: generelle lenker til forsiden -->
-    <a class="btn primary" href="/">Last ned gratis</a>
+    <a class="btn primary" href="/" data-t="download">Last ned gratis</a>
   </div>
-  <a class="btn ghost" id="open" href="ballmystery://">Har du appen? Åpne den</a>
-  <small>Invitasjonen kobles automatisk når du åpner appen – ingen koder å taste.</small>
+  <a class="btn ghost" id="open" href="ballmystery://" data-t="i.openApp">Har du appen? Åpne den</a>
+  <small data-t="i.note">Invitasjonen kobles automatisk når du åpner appen – ingen koder å taste.</small>
 </main>
 <script src="/i/config.js"></script>
 <script src="/store-links.js"></script>
+<script src="/page-text.js"></script>
 <script>
 {
   const C = window.BALLMYSTERY || {};
   const L = window.BallmysteryStoreLinks;
+  // Språk: ?lang=, ellers nettleserens språk (Accept-Language), ellers engelsk.
+  const P = window.BallmysteryPageText;
+  const lang = P.pickLang(location.search, navigator.languages || [navigator.language]);
+  P.apply(document, lang, 'i');
   const token = L.tokenFromLocation(location.pathname, location.search);
   const platform = L.detectPlatform(navigator.userAgent, 'ontouchend' in document);
 
@@ -55,13 +60,9 @@ small{display:block;color:#A9A3D1;margin-top:18px;font-size:13px}
     const a = document.createElement('a');
     a.className = 'btn ' + (i === 0 ? 'primary' : 'ghost');
     a.dataset.store = b.store;
-    if (b.href) {
-      a.href = b.href;
-      a.textContent = b.label;
-    } else {
-      a.setAttribute('aria-disabled', 'true');
-      a.textContent = b.soonLabel;
-    }
+    a.textContent = P.storeLabel(lang, b.store, Boolean(b.href));
+    if (b.href) a.href = b.href;
+    else a.setAttribute('aria-disabled', 'true');
     box.appendChild(a);
   });
   document.getElementById('open').href = L.openAppUrl(token);
@@ -82,7 +83,7 @@ small{display:block;color:#A9A3D1;margin-top:18px;font-size:13px}
       .then((r) => r.json())
       .then((d) => {
         if (d && d.referrer_name) {
-          document.getElementById('title').textContent = `${d.referrer_name} har invitert deg!`;
+          document.getElementById('title').textContent = P.text(lang, 'i.titleNamed', { name: d.referrer_name });
         }
       })
       .catch(() => {});

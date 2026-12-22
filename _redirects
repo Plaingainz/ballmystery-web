@@ -1,3 +1,5 @@
 # Netlify: alle invitasjonslenker serveres av landingssiden
 /i/*  /i/index.html  200
+# Spillerbrett (/b/<ID>) serveres av brettsiden
+/b/*  /b/index.html  200
 /.well-known/apple-app-site-association  /.well-known/apple-app-site-association  200!  Content-Type: application/json

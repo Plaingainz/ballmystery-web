@@ -1,6 +1,9 @@
 {
   "cleanUrls": true,
-  "rewrites": [{ "source": "/i/:token", "destination": "/i/index.html" }],
+  "rewrites": [
+    { "source": "/i/:token", "destination": "/i/index.html" },
+    { "source": "/b/:id", "destination": "/b/index.html" }
+  ],
   "headers": [
     { "source": "/.well-known/apple-app-site-association", "headers": [{ "key": "Content-Type", "value": "application/json" }] }
   ]

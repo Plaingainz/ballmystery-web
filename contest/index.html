@@ -42,6 +42,13 @@
     <section>
       <div class="doc-container">
         <article class="doc-card">
+          <!-- Sluttdato: 2026-12-31T23:59 Europe/Oslo = 2026-12-31T22:59:00Z. Meldingen under vises automatisk etter sluttdatoen. -->
+          <div class="callout callout--gold" id="contest-ended" role="status" data-ends="2026-12-31T22:59:00Z" hidden>
+            <strong>Nyttårskonkurransen er avsluttet</strong> (31. desember 2026 kl. 23:59 norsk tid). Topplistene i appen fortsetter som vanlig.
+            Konkurransene i appen – dagens utfordring og «Utfordre en venn» – følger <a href="/terms">brukervilkårene</a>, punkt 4.<br>
+            <span lang="en"><strong>The New Year contest has ended</strong> (31 December 2026 at 23:59 Norwegian time). The in-app leaderboards continue as usual.
+            The in-app competitions – the daily challenge and “Challenge a friend” – follow the <a href="/terms/en">Terms of Service</a>, section 4.</span>
+          </div>
           <h2>Topplista viser resultatene direkte</h2>
           <p>
             Plasseringen din oppdateres på topplista i appen mens konkurransen pågår, og du ser selv hvor du ligger.
@@ -53,7 +60,7 @@
             Juks, bots, skript eller modifiserte apper kan føre til at poeng fjernes fra topplista.
           </p>
           <p>
-            Spørsmål? Skriv til <a href="mailto:timenersen@gmail.com">timenersen@gmail.com</a>.
+            Spørsmål? Skriv til <a href="mailto:tim.app.maria@gmail.com">tim.app.maria@gmail.com</a>.
           </p>
 
           <h2 lang="en">The leaderboard shows the results directly</h2>
@@ -67,7 +74,7 @@
             Cheating, bots, scripts or modified apps may lead to points being removed from the leaderboard.
           </p>
           <p lang="en">
-            Questions? Email <a href="mailto:timenersen@gmail.com">timenersen@gmail.com</a>.
+            Questions? Email <a href="mailto:tim.app.maria@gmail.com">tim.app.maria@gmail.com</a>.
           </p>
 
           <div class="callout callout--violet">
@@ -96,5 +103,12 @@
       </nav>
     </div>
   </footer>
+<script>
+  (function () {
+    var box = document.getElementById('contest-ended');
+    var ends = box && Date.parse(box.getAttribute('data-ends'));
+    if (box && ends && Date.now() > ends) box.hidden = false;
+  })();
+</script>
 </body>
 </html>

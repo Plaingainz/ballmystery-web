@@ -12,6 +12,12 @@
   (function () {
     var m = location.pathname.match(/^\/i\/([A-Za-z2-9]{6})\/?$/);
     if (m) location.replace('/i/?invite=' + m[1].toUpperCase());
+    // Utfordringer: /c/<ID> → /c/?challenge=<ID> (appen lager alltid ?challenge=-formen).
+    var c = location.pathname.match(/^\/c\/([0-9A-Fa-f-]{36})\/?$/);
+    if (c) location.replace('/c/?challenge=' + c[1].toLowerCase() + location.search.replace(/^\?/, '&'));
+    // Spillerbrett: /b/<ID> → /b/?level=<ID>.
+    var b = location.pathname.match(/^\/b\/([A-Za-z2-9]{8})\/?$/);
+    if (b) location.replace('/b/?level=' + b[1].toLowerCase());
   })();
 </script>
 <style>
