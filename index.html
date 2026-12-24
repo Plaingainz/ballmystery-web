@@ -58,11 +58,11 @@
             Sort glowing balls, reveal hidden mystery balls and climb the leaderboards. Free on iPhone and Android.
           </p>
 
-          <!-- Lenkene settes av skriptet nederst fra /i/config.js (appStoreLive / playStoreLive). Smart lenke for reklame/bio: /download -->
+          <!-- Offisielle butikklenker (virker uten JavaScript). Skriptet nederst legger på kampanje (?c=) fra /i/config.js. Smart lenke for reklame/bio: /download -->
           <div class="store-buttons" id="last-ned">
             <a
               class="store-btn store-btn--primary"
-              href="#kommer-snart"
+              href="https://apps.apple.com/app/id6849137892?ct=web"
               data-store="app-store"
               aria-label="Ballmystery i App Store"
             >
@@ -77,7 +77,7 @@
 
             <a
               class="store-btn"
-              href="#kommer-snart"
+              href="https://play.google.com/store/apps/details?id=com.ballmystery.app"
               data-store="google-play"
               aria-label="Ballmystery på Google Play"
             >
@@ -90,9 +90,8 @@
               </span>
             </a>
           </div>
-          <p class="store-note" id="kommer-snart">
+          <p class="store-note">
             Gratis å laste ned og spille. Free to download and play.
-            <span id="store-soon">Butikklenkene aktiveres så snart spillet er ute i App Store og på Google Play.</span>
           </p>
         </div>
 
@@ -252,22 +251,19 @@
   <script src="/i/config.js"></script>
   <script src="/store-links.js"></script>
   <script>
-    // Butikknappene: ekte lenke når butikken er live (i/config.js), ellers «Kommer snart». ?c=tiktok gir App Store-kampanje.
+    // Butikknappene har de offisielle lenkene i HTML. Her legges bare kampanje på (?c=tiktok → App Store ct=tiktok).
+    // Er en butikk slått av i i/config.js, beholdes den statiske lenken.
     (function () {
       var C = window.BALLMYSTERY || {}, L = window.BallmysteryStoreLinks;
       if (!L) return;
       var q = location.search.match(/[?&]c=([^&]+)/);
       var buttons = L.storeButtons(C, 'other', '', (q && L.cleanCampaign(decodeURIComponent(q[1]))) || 'web');
-      var allLive = true;
       buttons.forEach(function (b) {
         var a = document.querySelector('[data-store="' + (b.store === 'appstore' ? 'app-store' : 'google-play') + '"]');
         if (!a) return;
         var small = a.querySelector('.store-btn-small');
         if (b.href) { a.href = b.href; a.removeAttribute('aria-disabled'); if (small) small.textContent = 'Last ned på'; }
-        else { allLive = false; a.href = '#kommer-snart'; a.setAttribute('aria-disabled', 'true'); if (small) small.textContent = 'Kommer snart på'; }
       });
-      var soon = document.getElementById('store-soon');
-      if (soon && allLive) soon.remove();
     })();
   </script>
 </body>
