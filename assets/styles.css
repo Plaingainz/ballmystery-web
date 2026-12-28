@@ -855,3 +855,26 @@ img {
     height: 24px;
   }
 }
+
+/* ==========================================================================
+   Guider og språkvalg (28.12.2026)
+   ========================================================================== */
+.nav-links a.nav-lang {
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.glass-card h3 a {
+  color: inherit;
+}
+
+.glass-card h3 a:hover {
+  color: var(--cyan);
+}
+
+.guide .doc-card {
+  overflow-wrap: break-word;
+}
+
+.guide .doc-card .store-buttons {
+  margin-top: 14px;
+}

@@ -2,26 +2,62 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://ballmystery.com/</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
-    <loc>https://ballmystery.com/privacy</loc>
+    <loc>https://ballmystery.com/en/</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
-    <loc>https://ballmystery.com/privacy/en</loc>
+    <loc>https://ballmystery.com/slik-spiller-du/</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
-    <loc>https://ballmystery.com/terms</loc>
+    <loc>https://ballmystery.com/en/how-to-play/</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
-    <loc>https://ballmystery.com/terms/en</loc>
+    <loc>https://ballmystery.com/tips/</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
-    <loc>https://ballmystery.com/support</loc>
+    <loc>https://ballmystery.com/en/tips/</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
-    <loc>https://ballmystery.com/support/en</loc>
+    <loc>https://ballmystery.com/funksjoner/</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
-    <loc>https://ballmystery.com/contest</loc>
+    <loc>https://ballmystery.com/en/features/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://ballmystery.com/support/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://ballmystery.com/support/en/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://ballmystery.com/privacy/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://ballmystery.com/privacy/en/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://ballmystery.com/terms/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://ballmystery.com/terms/en/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://ballmystery.com/contest/</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
 </urlset>
